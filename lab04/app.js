@@ -103,17 +103,19 @@ app.get("/api/orders", (req, res) => {
 // Task 8 (Part D, solo) — DELETE /api/orders/1 → 204, no body · unknown id → 404 { error: "..." }
 // TODO Task 8
 app.delete("/api/orders/:id", (req, res) => {
-  const index = orders.findIndex(
-    order => order.id === Number(req.params.id)
-  );
+  const id = Number(req.params.id);
+
+  const index = orders.findIndex(order => order.id === id);
 
   if (index === -1) {
-    return res.status(404).json({ error: "Order not found" });
+    return res.status(404).json({
+      error: "Order not found"
+    });
   }
 
   orders.splice(index, 1);
 
-  res.status(204).end();
+  res.sendStatus(204);
 });
 
 // Task 7 — any other /api address → 404 { error: "No route GET /api/pizza" }.  Keep it LAST.
