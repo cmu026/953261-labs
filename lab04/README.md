@@ -23,7 +23,12 @@ npm start        # http://localhost:3000   (stop with Ctrl + C)
 |---|---|
 | `GET /api/shop` | 200, the shop |
 | _add one row for each of your routes_ | |
-
+| `GET /api/orders`      | 200, the shop|
+| `POST /api/orders`     | 201, the shop|
+| `DELETE /api/orders/1` | 204, the shop|
+| `GET /api/orders`      | 304, the shop|
+| `POST /try.html`       | 400, the shop|
+| `POST /api/menu/F01`   | 404, the shop|
 ## Screenshot
 
 _Order two items on your page and take a screenshot: save it as `screenshot.png` in lab04 and it shows here._
