@@ -1,21 +1,35 @@
 <%# Task 3: include head and header here %>
+<%- include("partials/head") %>
+<%- include("partials/header") %>
 
-<h1>Menu</h1>
-<p class="filters">
-  <a href="/menu">All</a>
-  <a href="/menu?category=drink">Drinks</a>
-  <a href="/menu?category=food">Food</a>
-  <a href="/menu?category=dessert">Desserts</a>
-</p>
+<main>
+  <h1>Menu</h1>
 
-<ul class="menu">
-  <%# Task 3: one card for each item in items. Loop, then change the fixed text to values. %>
-    <li class="card">
-      <h2><a href="/menu/D01">Thai Iced Tea</a></h2>
-      <%# if the item is available: the price. If not: Sold out %>
-      <p class="price">45 THB</p>
-      <p class="sold-out">Sold out</p>
-    </li>
-</ul>
+  <p class="filters">
+    <a href="/menu">All</a>
+    <a href="/menu?category=drink">Drinks</a>
+    <a href="/menu?category=food">Food</a>
+    <a href="/menu?category=dessert">Desserts</a>
+  </p>
+
+  <ul class="menu">
+    <%# Task 3: one card for each item in items %>
+    <% items.forEach((item) => { %>
+      <li class="card">
+        <h2>
+          <a href="/menu/<%= item.id %>"><%= item.name %></a>
+        </h2>
+
+        <%# If available, show price. Otherwise, show Sold out %>
+        <% if (item.available) { %>
+          <p><%= item.price %> THB</p>
+        <% } else { %>
+          <p>Sold out</p>
+        <% } %>
+      </li>
+    <% }) %>
+  </ul>
+</main>
 
 <%# Task 3: include footer here %>
+<%- include("partials/footer") %>

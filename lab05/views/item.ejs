@@ -1,6 +1,17 @@
 <%# Task 4: include the partials (as in menu.ejs), and change the fixed text to values from item %>
+    <%- include("partials/head") %>
+        <%- include("partials/header") %>
 
-<h1>Khao Soi</h1>
-<p>Category: food</p>
-<p class="price">70 THB</p>
-<p><a href="/menu">← Back to the menu</a></p>
+            <main>
+                <h1>
+                    <%= item.name %>
+                </h1>
+
+                <% if (item.available) { %>
+                    <p>Price: <%= item.price %> THB</p>
+                    <% } else { %>
+                        <p>Sold out</p>
+                        <% } %>
+            </main>
+
+            <%- include("partials/footer") %>
